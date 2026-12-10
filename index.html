@@ -1,0 +1,400 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LAVEN STORE</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #101010;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+
+header {
+  background: #1c1c1c;
+  padding: 22px 12px;
+  text-align: center;
+  border-bottom: 1px solid #673b83;
+}
+
+header h1 {
+  color: #c084fc;
+  letter-spacing: 3px;
+  margin: 0;
+}
+
+header p {
+  color: #ccc;
+}
+
+.hero {
+  text-align: center;
+  padding: 35px 15px;
+  background: linear-gradient(135deg,#21152b,#111);
+}
+
+.hero h2 {
+  color: #d8b4fe;
+  font-size: 27px;
+}
+
+.hero button {
+  background: #a855f7;
+  color: white;
+  border: 0;
+  padding: 12px 25px;
+  border-radius: 25px;
+  font-weight: bold;
+}
+
+.search {
+  padding: 15px;
+}
+
+.search input {
+  width: 100%;
+  padding: 14px;
+  border-radius: 12px;
+  border: 1px solid #75439a;
+  background: #222;
+  color: white;
+  font-size: 16px;
+}
+
+.categories {
+  display: flex;
+  overflow-x: auto;
+  gap: 10px;
+  padding: 10px 15px;
+}
+
+.categories button {
+  white-space: nowrap;
+  background: #29202f;
+  color: white;
+  border: 1px solid #75439a;
+  padding: 10px 18px;
+  border-radius: 20px;
+}
+
+.categories button.active {
+  background: #9333ea;
+}
+
+h2.section-title {
+  color: #d8b4fe;
+  padding: 0 15px;
+}
+
+.products {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 12px;
+  padding: 12px;
+}
+
+.product {
+  background: #222;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid #392744;
+}
+
+.product img {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+  background: #302638;
+}
+
+.product-info {
+  padding: 12px;
+}
+
+.product h3 {
+  margin: 5px 0;
+  color: #e9d5ff;
+  font-size: 15px;
+}
+
+.price {
+  color: #c084fc;
+  font-weight: bold;
+}
+
+button {
+  cursor: pointer;
+}
+
+.add {
+  width: 100%;
+  background: #9333ea;
+  color: white;
+  border: 0;
+  padding: 10px;
+  border-radius: 8px;
+}
+
+.cart {
+  margin: 15px;
+  background: #21182a;
+  padding: 18px;
+  border-radius: 15px;
+  border: 1px solid #75439a;
+}
+
+.cart h2 {
+  color: #d8b4fe;
+}
+
+.cart-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  border-bottom: 1px solid #493454;
+  padding: 12px 0;
+  font-size: 14px;
+}
+
+.cart-item button {
+  background: #75439a;
+  color: white;
+  border: 0;
+  padding: 6px 9px;
+  border-radius: 6px;
+}
+
+.total {
+  color: #d8b4fe;
+  font-size: 19px;
+  font-weight: bold;
+  margin: 18px 0;
+}
+
+.checkout {
+  width: 100%;
+  background: #16a34a;
+  color: white;
+  border: 0;
+  padding: 14px;
+  border-radius: 10px;
+  font-size: 16px;
+}
+
+footer {
+  background: #1c1c1c;
+  padding: 25px;
+  text-align: center;
+  color: #aaa;
+  margin-top: 30px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>LAVEN STORE</h1>
+  <p>FASHION • ELEGANCE • STYLE</p>
+</header>
+
+<section class="hero">
+  <h2>أناقتك تبدأ من هنا ✨</h2>
+  <p>اكتشفي أحدث صيحات الموضة</p>
+  <button onclick="document.getElementById('products').scrollIntoView()">
+    تسوقي الآن
+  </button>
+</section>
+
+<div class="search">
+  <input id="search" type="text"
+  placeholder="ابحثي عن منتج..."
+  oninput="renderProducts()">
+</div>
+
+<div class="categories">
+  <button class="active" onclick="setCategory('الكل',this)">الكل</button>
+  <button onclick="setCategory('بلوزات',this)">بلوزات</button>
+  <button onclick="setCategory('بناطيل',this)">بناطيل</button>
+  <button onclick="setCategory('فساتين',this)">فساتين</button>
+  <button onclick="setCategory('أطقم',this)">أطقم</button>
+</div>
+
+<h2 class="section-title" id="products">منتجاتنا ❤️</h2>
+
+<section class="products" id="productList"></section>
+
+<section class="cart" id="cart">
+  <h2>🛒 سلة المشتريات</h2>
+  <div id="cartItems">السلة فارغة</div>
+  <div class="total" id="total">الإجمالي: 0 جنيه</div>
+  <button class="checkout" onclick="checkout()">
+    إتمام الطلب عبر واتساب
+  </button>
+</section>
+
+<footer>
+  <h3>LAVEN STORE</h3>
+  <p>شكراً لزيارتكم ❤️</p>
+  <p>جميع الحقوق محفوظة © 2026</p>
+</footer>
+
+<script>
+const products = [
+  {id:1,name:"بلوزة حريمي",price:250,cat:"بلوزات",
+   img:"https://images.unsplash.com/photo-1551163943-3f6a855d1153?w=500"},
+  {id:2,name:"بنطلون جينز",price:350,cat:"بناطيل",
+   img:"https://images.unsplash.com/photo-1541099649105-f69ad21f3246?w=500"},
+  {id:3,name:"فستان أنيق",price:450,cat:"فساتين",
+   img:"https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=500"},
+  {id:4,name:"طقم خروج",price:500,cat:"أطقم",
+   img:"https://images.unsplash.com/photo-1483985988355-763728e1935b?w=500"},
+  {id:5,name:"بلوزة كاجوال",price:220,cat:"بلوزات",
+   img:"https://images.unsplash.com/photo-1434389677669-e08b4cac3105?w=500"},
+  {id:6,name:"بنطلون واسع",price:320,cat:"بناطيل",
+   img:"https://images.unsplash.com/photo-1506629905607-d9b297d7c4a8?w=500"},
+  {id:7,name:"فستان سهرة",price:650,cat:"فساتين",
+   img:"https://images.unsplash.com/photo-1566174053879-31528523f8ae?w=500"},
+  {id:8,name:"طقم أنيق",price:550,cat:"أطقم",
+   img:"https://images.unsplash.com/photo-1483985988355-763728e1935b?w=500"}
+];
+
+let cart = [];
+let category = "الكل";
+
+function renderProducts() {
+  const search = document.getElementById("search").value.trim();
+  const list = document.getElementById("productList");
+
+  const filtered = products.filter(p =>
+    (category === "الكل" || p.cat === category) &&
+    p.name.includes(search)
+  );
+
+  list.innerHTML = filtered.map(p => `
+    <div class="product">
+      <img src="${p.img}" alt="${p.name}"
+      onerror="this.style.display='none'">
+      <div class="product-info">
+        <h3>${p.name}</h3>
+        <p class="price">${p.price} جنيه</p>
+        <button class="add" onclick="addToCart(${p.id})">
+          أضيفي للسلة +
+        </button>
+      </div>
+    </div>
+  `).join("") || "<p>مفيش منتجات مطابقة للبحث.</p>";
+}
+
+function setCategory(cat,btn) {
+  category = cat;
+  document.querySelectorAll(".categories button")
+  .forEach(b => b.classList.remove("active"));
+  btn.classList.add("active");
+  renderProducts();
+}
+
+function addToCart(id) {
+  const item = cart.find(p => p.id === id);
+
+  if(item) {
+    item.qty++;
+  } else {
+    const product = products.find(p => p.id === id);
+    cart.push({...product,qty:1});
+  }
+
+  renderCart();
+}
+
+function changeQty(id,amount) {
+  const item = cart.find(p => p.id === id);
+  if(!item) return;
+
+  item.qty += amount;
+
+  if(item.qty <= 0) {
+    cart = cart.filter(p => p.id !== id);
+  }
+
+  renderCart();
+}
+
+function removeItem(id) {
+  cart = cart.filter(p => p.id !== id);
+  renderCart();
+}
+
+function renderCart() {
+  const box = document.getElementById("cartItems");
+  const totalBox = document.getElementById("total");
+
+  if(cart.length === 0) {
+    box.innerHTML = "السلة فارغة";
+    totalBox.innerHTML = "الإجمالي: 0 جنيه";
+    return;
+  }
+
+  box.innerHTML = cart.map(p => `
+    <div class="cart-item">
+      <span>${p.name}<br>${p.price} جنيه</span>
+      <span>
+        <button onclick="changeQty(${p.id},-1)">-</button>
+        ${p.qty}
+        <button onclick="changeQty(${p.id},1)">+</button>
+      </span>
+      <button onclick="removeItem(${p.id})">حذف</button>
+    </div>
+  `).join("");
+
+  const total = cart.reduce((sum,p) =>
+    sum + p.price * p.qty,0);
+
+  totalBox.innerHTML = "الإجمالي: " + total + " جنيه";
+}
+
+function checkout() {
+  if(cart.length === 0) {
+    alert("السلة فارغة، أضيفي منتجات أولاً");
+    return;
+  }
+
+  const phone = ""; // ضعي رقم واتساب المتجر هنا لاحقاً
+
+  if(!phone) {
+    alert("المتجر جاهز! هنضيف رقم واتساب بعدين لتفعيل الطلبات.");
+    return;
+  }
+
+  let message = "مرحباً، أريد طلب المنتجات التالية:\n";
+
+  cart.forEach(p => {
+    message += p.name + " - الكمية: " + p.qty +
+    " - السعر: " + (p.price * p.qty) + " جنيه\n";
+  });
+
+  const total = cart.reduce((sum,p) =>
+    sum + p.price * p.qty,0);
+
+  message += "\nالإجمالي: " + total + " جنيه";
+
+  window.open(
+    "https://wa.me/" + phone + "?text=" +
+    encodeURIComponent(message)
+  );
+}
+
+renderProducts();
+</script>
+
+</body>
+</html>
